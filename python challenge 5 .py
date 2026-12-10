@@ -8,15 +8,15 @@
 
 from collections import defaultdict, Counter
 
-# student = {"name":"satyam","age":19}
-# print(student)
-# student["course"] = "computer engineer"
-# print(student)
-# student["age"] = "20"
-# print(student)
-# print(student.get("email","not available"))
-# del student["course"]
-# print(student)
+student = {"name":"satyam","age":19}
+print(student)
+student["course"] = "computer engineer"
+print(student)
+student["age"] = "20"
+print(student)
+print(student.get("email","not available"))
+del student["course"]
+print(student)
 
 
 # ==========================================
@@ -26,9 +26,9 @@ from collections import defaultdict, Counter
 # Uses: .items() looping
 # ==========================================
 
-# prices = {"pen": 10, "book": 50, "bag": 200}
-# for k,v in prices.items():
-#     print(f"{k} cost {v}")
+prices = {"pen": 10, "book": 50, "bag": 200}
+for k,v in prices.items():
+    print(f"{k} cost {v}")
 
 # ==========================================
 # HOMEWORK 1: Phone Book (Easy)
@@ -38,11 +38,11 @@ from collections import defaultdict, Counter
 # Hint: book.get(name, "Not found")
 # ==========================================
 
-# Phone = {"name1":"num1","name2":"num2","name3":"num3"}
-# for k,v in Phone.items():
-#    k1 = input("Enter name")
-#    print( Phone.get(k1,"not found"))
-#    break
+Phone = {"name1":"num1","name2":"num2","name3":"num3"}
+for k,v in Phone.items():
+   k1 = input("Enter name")
+   print( Phone.get(k1,"not found"))
+   break
 
 # ==========================================
 # HOMEWORK 2: Total & Highest (Medium)
@@ -51,21 +51,21 @@ from collections import defaultdict, Counter
 # Hint: loop .values() for the total; loop .items() tracking the best.
 # ==========================================
 
-# marks = {"math": 90, "sci": 85, "eng": 78}
-# total = 0
-# highest = 0
+marks = {"math": 90, "sci": 85, "eng": 78}
+total = 0
+highest = 0
 
-# for k,v in marks.items():
-#     total = sum(marks.values())
-#     print(total)
-#     break
+for k,v in marks.items():
+    total = sum(marks.values())
+    print(total)
+    break
     
-# for k,v in marks.items():
-#     if v > highest:
-#         highest = v
-#         bestsub = k
+for k,v in marks.items():
+    if v > highest:
+        highest = v
+        bestsub = k
 
-# print(f"subject {bestsub} marks {highest}")                
+print(f"subject {bestsub} marks {highest}")                
 
 # ==========================================
 # HOMEWORK 3: Nested Student Records (Medium)
@@ -75,17 +75,17 @@ from collections import defaultdict, Counter
 # Hint: nested dict + .items() + best-so-far tracking.
 # ==========================================
 
-# student = {"rahul":10,"karan":9.2,"virat":11}
-# for k,v in student.items(): 
-#     print(f"{k}  {v}")
-# hgpa = 0
-# name = ""
-# for k,v in student.items():
-#     if v > hgpa:
-#         hgpa = v
-#         name = k
+student = {"rahul":10,"karan":9.2,"virat":11}
+for k,v in student.items(): 
+    print(f"{k}  {v}")
+hgpa = 0
+name = ""
+for k,v in student.items():
+    if v > hgpa:
+        hgpa = v
+        name = k
 
-# print(f"{name}  {hgpa}") 
+print(f"{name}  {hgpa}") 
 
 
 
@@ -96,12 +96,12 @@ from collections import defaultdict, Counter
 # Hint: counts = defaultdict(int), then counts[ch] += 1.
 # ==========================================       
 
-# word = input("Enter a word ")
-# count = defaultdict(int)
-# for ch in word:
-#     count[ch] += 1
+word = input("Enter a word ")
+count = defaultdict(int)
+for ch in word:
+    count[ch] += 1
 
-# print(count) 
+print(count) 
 
 
 # ==========================================
