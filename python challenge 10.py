@@ -4,11 +4,11 @@
 # entering text prints "Please enter a valid number" instead of crashing.
 # Uses: try / except ValueError
 # ==================================================
-# try:
-#     a = int(input("Enter a number"))
-#     print(a)
-# except ValueError :
-#     print("Enter a valid number")
+try:
+    number = int(input("Enter a number: "))
+    print(number * 2)
+except ValueError:
+    print("Please enter a valid number")
 
 # ==================================================
 #  Safe Division (Easy)
@@ -18,17 +18,16 @@
 # Uses: catching multiple exceptions
 # ==================================================
 
-# try:
-#     a=int (input("Enter a number "))
-#     b=int (input("Enter b number "))
-    
-# except ValueError:
-#     print("Enter valid inputs ")
-# try:
-#     r = a/b
-#     print(r)
-# except (ZeroDivisionError,NameError):
-#     print("enter numeric value > 0")
+try:
+    numerator = float(input("Enter the numerator: "))
+    denominator = float(input("Enter the denominator: "))
+    result = numerator / denominator
+except ValueError:
+    print("Please enter valid numbers")
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+else:
+    print(result)
 
 
 
@@ -39,12 +38,14 @@
 # Catch IndexError and print "No item there" if the index is out of range.
 # Hint: except IndexError
 # ==================================================
-# items = [10, 20, 30]
-# try:
-#     i = int(input("Enter an index value"))
-#     print(items[i])
-# except (ValueError,IndexError):
-#     print("you entered an invalid index or index which does not exist")
+items = [10, 20, 30]
+try:
+    index = int(input("Enter an index: "))
+    print(items[index])
+except ValueError:
+    print("Please enter a valid integer index")
+except IndexError:
+    print("No item there")
 
 
 # ==================================================
@@ -55,18 +56,18 @@
 # Hint: except KeyError
 # ==================================================
 
-# phone = {"name":9192939291,"name1":91929392211}
-# try:
-#     a=input("Enter key")
-#     print(phone[a])
-# except KeyError:
-#     print("key does not exist")
+phone = {"name": 9192939291, "name1": 91929392211}
+try:
+    name = input("Enter a name: ")
+    print(phone[name])
+except KeyError:
+    print("Name not found")
 
 # remmber .get() function handles key error and returns none
 
-# phone = {"name":9192939291,"name1":91929392211}
-# a=input("Enter key")
-# print(phone.get(a))
+phone = {"name":9192939291,"name1":91929392211}
+a=input("Enter key")
+print(phone.get(a))
 
 
 # ==================================================
@@ -77,13 +78,14 @@
 # Hint: add a finally block.
 # ==================================================
 
-# try:
-#     a = int(input("enter a value"))
-    
-# except ValueError:
-#     print("Enter a valid number ")
-# finally:
-#     print("thanks for using app !")
+
+try:
+    number = int(input("Enter a value: "))
+    print(number)
+except ValueError:
+    print("Please enter a valid number")
+finally:
+    print("Thanks for using the app!")
 
 # ==================================================
 # MODERATE 1: Keep Asking Until Valid
@@ -93,15 +95,14 @@
 # Hint: loop, try the conversion, break on success, except to re-prompt.
 # ==================================================
 
-# while(1):
-#     try:
-#      a = int(input("Enter a number"))
-#     except ValueError:
-#        print("enter a valid number ")
-#        continue
-#     else:
-#        print(a)
-#        break
+while True:
+    try:
+        number = int(input("Enter a number: "))
+    except ValueError:
+        print("Please enter a valid number")
+    else:
+        print(number)
+        break
 
    
 
@@ -114,16 +115,15 @@
 # Hint: raise ValueError("...")
 # ==================================================
 
-# def set_age(age):
-#     if age<0 or age>150:
-#         raise ValueError
-#     else:
-#         print(age)
+def set_age(age):
+    if age < 0 or age > 150:
+        raise ValueError("Age must be between 0 and 150")
+    return age
 
-# try:
-#     set_age(5)
-# except ValueError:
-#     print("invalid age")    
+try:
+    print(set_age(5))
+except ValueError as error:
+    print(error)
 
 
 # ==================================================
@@ -133,17 +133,17 @@
 # Catch ZeroDivisionError in except and print "---" in finally after each pair.
 # Hint: use try/except/else/finally together.
 # ==================================================
-# pairs = [(10, 2), (5, 0), (9, 3)]
+pairs = [(10, 2), (5, 0), (9, 3)]
 
-# for numerator, denominator in pairs:
-#     try:
-#         result = numerator / denominator
-#     except ZeroDivisionError:
-#         print("Cannot divide by zero")
-#     else:
-#         print(result)
-#     finally:
-#         print("---")
+for numerator, denominator in pairs:
+    try:
+        result = numerator / denominator
+    except ZeroDivisionError:
+        print("Cannot divide by zero")
+    else:
+        print(result)
+    finally:
+        print("---")
 
 
 # ==================================================
@@ -168,21 +168,21 @@
 # Test both a successful and a failing withdrawal with try/except.
 # Tests: defining and raising a custom exception.
 # ==================================================
-# class insufficcientbalance(Exception):
-#     pass
-# def withdraw(balance , amount):
-#      if balance<amount:
-#         raise insufficcientbalance("low balance")
-#      else:
-#         return balance-amount
-# try:
-#     print(withdraw(10,100))   
-# except insufficcientbalance:
-#     print("low balance")
-# try:
-#     print(withdraw(1000,100))   
-# except insufficcientbalance:
-#     print("low balance")
+class InsufficientBalance(Exception):
+    pass
+
+
+def withdraw(balance, amount):
+    if amount > balance:
+        raise InsufficientBalance("Not enough money")
+    return balance - amount
+
+
+try:
+    print("Remaining balance:", withdraw(1000, 100))
+    print("Remaining balance:", withdraw(10, 100))
+except InsufficientBalance as error:
+    print("Error:", error)
 
 
 
