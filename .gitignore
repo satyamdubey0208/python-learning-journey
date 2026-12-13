@@ -1,1 +1,4 @@
-requirnments.txt
+﻿venv/
+PYJ/
+__pycache__/
+requirements.txt
